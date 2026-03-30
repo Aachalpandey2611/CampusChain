@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-surface font-body text-on-surface antialiased;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 50%, #0c0c0e 0%, #050505 100%);
+  }
+
+  /* Custom Selection */
+  ::selection {
+    @apply bg-primary/30 text-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tight;
+  }
+
+  /* Dark mode scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-container/50 rounded-full hover:bg-primary/50 transition-colors;
+  }
+}
+
+@layer components {
+
+  /* === Advanced Mesh Glow === */
+  .mesh-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    filter: blur(80px);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .mesh-glow div {
+    position: absolute;
+    border-radius: 50%;
+    animation: move 20s infinite alternate;
+  }
+
+  @keyframes move {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(100px, 100px); }
+  }
+
+  /* === 3D Premium Primary Button === */
+  .btn-primary {
+    @apply bg-primary-gradient text-black font-body font-bold tracking-wide px-8 py-4 rounded-2xl transition-all duration-300 focus:outline-none border-none relative overflow-hidden flex items-center justify-center gap-2;
+    box-shadow: 
+      0 0 20px rgba(0, 240, 255, 0.2),
+      0 10px 30px -10px rgba(0, 240, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: perspective(1000px) translate3d(0,0,0);
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 
+      0 0 40px rgba(0, 240, 255, 0.4),
+      0 15px 40px -10px rgba(0, 240, 255, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: perspective(1000px) translate3d(0, -4px, 10px);
+  }
+
+  .btn-primary:hover::after {
+    opacity: 1;
+  }
+
+  .btn-primary:active {
+    transform: perspective(1000px) translate3d(0, 2px, 0);
+    box-shadow: 0 5px 15px rgba(0, 240, 255, 0.4);
+  }
+
+  /* === 3D Glass Card === */
+  .card {
+    @apply bg-surface-lowest/40 backdrop-blur-xl rounded-3xl border border-white/5 relative overflow-hidden transition-all duration-500;
+    box-shadow: 
+      0 20px 50px -20px rgba(0, 0, 0, 0.8),
+      inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    transform: perspective(2000px);
+  }
+
+  .card:hover {
+    @apply border-primary/20 bg-surface-lowest/60;
+    transform: perspective(2000px) translateY(-8px) rotateX(2deg) rotateY(1deg);
+    box-shadow: 
+      0 30px 60px -15px rgba(0, 0, 0, 0.9),
+      0 0 30px rgba(0, 240, 255, 0.05),
+      inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  }
+
+  /* === Glow Text === */
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.2);
+  }
+
+  .text-glow-secondary {
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0.5), 0 0 20px rgba(255, 0, 85, 0.2);
+  }
+
+  /* === Input Field === */
+  .input-field {
+    @apply w-full bg-black/40 text-white font-body px-5 py-4 rounded-2xl border border-white/10 transition-all duration-300 focus:outline-none focus:border-primary/50 focus:bg-black/60 focus:ring-4 focus:ring-primary/10;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+  }
+
+  /* === Stat Card Premium === */
+  .stat-card {
+    @apply card p-8 space-y-3 relative;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full bg-primary-gradient;
+    opacity: 0.3;
+  }
+
+  .stat-value {
+    @apply font-headline text-3xl font-extrabold text-white tracking-tight;
+  }
+
+  .stat-label {
+    @apply text-xs uppercase tracking-[0.2em] text-on-surface-variant font-bold;
+  }
+
+  /* === Badge Neon === */
+  .badge {
+    @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border;
+  }
+
+  .badge-success { @apply bg-tertiary/10 text-tertiary border-tertiary/20 shadow-[0_0_15px_rgba(0,255,102,0.1)]; }
+  .badge-error { @apply bg-error/10 text-error border-error/20 shadow-[0_0_15px_rgba(255,0,51,0.1)]; }
+  .badge-pending { @apply bg-secondary/10 text-secondary border-secondary/20 shadow-[0_0_15px_rgba(255,0,85,0.1)]; }
+
+  /* === Nav Item === */
+  .nav-item {
+    @apply flex items-center gap-4 px-5 py-4 rounded-2xl font-semibold text-on-surface-variant transition-all duration-300 hover:text-white relative z-10;
+  }
+
+  .nav-item:hover {
+    @apply bg-white/5;
+    transform: translateX(6px) scale(1.02);
+  }
+
+  .nav-item.active {
+    @apply text-primary bg-primary/10;
+    box-shadow: 0 10px 20px -10px rgba(0, 240, 255, 0.3);
+  }
+
+  .nav-item.active::before {
+    content: '';
+    @apply absolute left-0 w-1 h-6 bg-primary rounded-full;
+  }
+
+  /* Page Wrapper */
+  .page-wrapper {
+    @apply flex min-h-screen relative z-10 items-stretch bg-transparent;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-2xl bg-black/60 border border-white/5 shadow-2xl;
+  }
+
+  .glass-panel {
+    @apply backdrop-blur-3xl bg-surface/80 border-r border-white/5;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary to-secondary;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .shadow-neon-primary { box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+  .shadow-neon-secondary { box-shadow: 0 0 20px rgba(255, 0, 85, 0.4); }
+  .shadow-neon-tertiary { box-shadow: 0 0 20px rgba(0, 255, 102, 0.4); }
+  .shadow-neon-primary-sm { box-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+  .shadow-neon-secondary-sm { box-shadow: 0 0 10px rgba(255, 0, 85, 0.2); }
+  .shadow-neon-tertiary-sm { box-shadow: 0 0 10px rgba(0, 255, 102, 0.2); }
+
+  .text-glow-tertiary {
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.5), 0 0 20px rgba(0, 255, 102, 0.2);
+  }
+
+  .skeleton {
+    @apply bg-white/5 animate-pulse rounded-2xl;
+  }
+}
